@@ -14,3 +14,5 @@
 /.env.example
 /requirements.txt
 /client-packs/**
+
+/arena-animations/**

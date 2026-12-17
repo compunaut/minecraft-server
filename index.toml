@@ -37,6 +37,11 @@ file = "config/wom.toml"
 hash = "645183147f53cf8ccb04cae9f0062f53f2b8e18dd921acad1d3d8e1d0f55fd2a"
 
 [[files]]
+file = "mods/better-lock-on.pw.toml"
+hash = "6585dd309f70d53e38b35d174cfd9afeb7c829c55641e0f45c7abcd0068824be"
+metafile = true
+
+[[files]]
 file = "mods/combat-evolution.pw.toml"
 hash = "1f95b023a232e6c7b9dfdffb0d2154d1838b7d992d82696991efdcd5e108f9bf"
 metafile = true
@@ -94,6 +99,16 @@ metafile = true
 [[files]]
 file = "mods/packet-fixer.pw.toml"
 hash = "c1629f045dd324a286871a1d2503bb0cf22cdb8a354da2d07dc7cef3e9afcada"
+metafile = true
+
+[[files]]
+file = "mods/playeranimator.pw.toml"
+hash = "3ee0997f44ac5da5e59d66f81a1f4bf38322743e400ab5fa4abbfca759ed2066"
+metafile = true
+
+[[files]]
+file = "mods/shoulder-surfing-reloaded.pw.toml"
+hash = "beedf01c10baa0f6f525159c93c63e47602874fbe77cdedb1f669bf0bd6bfdbd"
 metafile = true
 
 [[files]]

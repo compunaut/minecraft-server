@@ -125,6 +125,15 @@ Manual version-tag builds remain supported; the tag must match the pack version.
 
 [Packwiz](https://packwiz.infra.link/) metadata pins the Minecraft and Forge versions, exact mod file IDs, checksums, and client/server sides. The server image and client ZIP are built from the same source revision for each release. Use a versioned image tag or digest and the matching client ZIP to reproduce a release.
 
-The client ZIP contains CurseForge file references and shared configuration; CurseForge downloads the specified mods during import. The server downloads its pinned mods at startup and verifies their checksums. Mod JARs, worlds, and player data are not bundled in the repository or image. Embeddium is included on clients only.
+The client ZIP contains CurseForge file references and shared configuration; CurseForge downloads the specified mods during import. The server downloads its pinned mods at startup and verifies their checksums. Mod JARs, worlds, and player data are not bundled in the repository or image. Embeddium, Shoulder Surfing Reloaded, Better Lock On, and Player Animator are client-only in this pack.
 
 Downloads require network access and availability of the upstream files. Published ZIP versions are retained in `client-packs/` with SHA-256 checksums and are never overwritten.
+
+## Combat client checks for 1.1.0
+
+The client adds [Shoulder Surfing Reloaded 5.3.1](https://www.curseforge.com/minecraft/mc-mods/shoulder-surfing-reloaded/files/9547189), [Better Lock On 2.0.14](https://www.curseforge.com/minecraft/mc-mods/better-lock-on/files/9024529), and [Player Animator 1.0.2-rc1](https://www.curseforge.com/minecraft/mc-mods/playeranimator/files/4587214). Keep Epic Fight at 20.14.17. Better Lock On 2.0.16 requires Epic Fight 20.15.2 or newer. Player Animator supplies a library. This build adds no custom attack animations or arena.
+
+1. Import the matching ZIP as a new CurseForge profile. Confirm all three additions and Epic Fight appear in the Mods menu.
+2. Join a matching test server. Check Controls for conflicting perspective, combat mode, and lock-on bindings.
+3. Enter Epic Fight combat mode with a vanilla sword. Switch to the shoulder camera, lock onto a zombie, and strafe both ways. Check that the target stays in view through a full attack sequence.
+4. Defeat the zombie with no other targets nearby. Check that lock-on releases, then change perspectives and reconnect. Check the client log for mixin or rendering errors.
