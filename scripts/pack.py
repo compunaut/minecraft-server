@@ -23,7 +23,12 @@ def digest(p, algorithm='sha256'):
 
 # Required project identities prevent substitutions; versions live only in Packwiz.
 REQUIRED = {405076,1434276,1408812,1377795,1151542,900642,1225584,1036425,1184379,1090102,918614,689467}
-EMBEDDIUM = 908741
+CLIENT_ONLY = {
+    908741,   # Embeddium
+    243190,   # Shoulder Surfing Reloaded
+    1339577,  # Epic Fight - Better lock on
+    658587,   # playerAnimator
+}
 
 def read_pack(root):
     pack = load(root/'pack.toml')
@@ -53,12 +58,12 @@ def read_pack(root):
             require(project not in projects, 'Duplicate project: '+str(project))
             require(mod['filename'] not in filenames and Path(mod['filename']).name == mod['filename'] and mod['filename'].endswith('.jar'), 'Duplicate/unsafe mod filename')
             require(mod['side'] in ('both','client','server'), 'Invalid mod side')
-            require(project in REQUIRED|{EMBEDDIUM}, 'Unexpected project; review allowlist before changing pack: '+str(project))
-            require(mod['side'] == ('client' if project == EMBEDDIUM else 'both'), 'Wrong side: '+mod['name'])
+            require(project in REQUIRED|CLIENT_ONLY, 'Unexpected project; review allowlist before changing pack: '+str(project))
+            require(mod['side'] == ('client' if project in CLIENT_ONLY else 'both'), 'Wrong side: '+mod['name'])
             projects.add(project); filenames.add(mod['filename']); mods.append(mod)
         else:
             require(rel.startswith('config/') and p.suffix in ('.toml','.yml','.json'), 'Runtime or unsupported file in pack: '+rel)
-    require(projects == REQUIRED|{EMBEDDIUM}, 'Missing required projects: '+str((REQUIRED|{EMBEDDIUM})-projects))
+    require(projects == REQUIRED|CLIENT_ONLY, 'Missing required projects: '+str((REQUIRED|CLIENT_ONLY)-projects))
     actual = {str(p.relative_to(root)) for p in (root/'mods').glob('*') if p.is_file()}
     require(actual == {x for x in seen if x.startswith('mods/')}, 'Unindexed mod files or binaries present')
     return pack, index, mods

@@ -1,0 +1,13 @@
+name = "Epic Fight - Better lock on"
+filename = "betterlockon-2.0.14-forge.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "ab4c61a68caf5e63cb639f98cdde95cbfb236314"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9024529
+project-id = 1339577
